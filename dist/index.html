@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Michael Xie's engineering projects: read-only MCP tools, data systems, and AI-assisted planning. Explore an interactive walkthrough with synthetic data.">
+  <meta name="theme-color" content="#f5f4ef">
+  <title>Michael Xie — MCP &amp; AI Engineering</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./app.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="identity" href="#top" aria-label="Michael Xie, back to top">
+        <span class="identity-mark" aria-hidden="true">mx<span>.</span></span>
+        <span class="identity-copy"><strong>Michael Xie</strong><span>Computer Science Co-op · Waterloo</span></span>
+      </a>
+      <nav class="header-nav" aria-label="Main navigation">
+        <a href="#demo">Explore the demo</a>
+        <a href="#architecture">Architecture</a>
+        <a class="resume-link" href="https://github.com/Rineon" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero container" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="small-dot" aria-hidden="true"></span> MCP · DATA SYSTEMS · APPLIED AI</p>
+        <h1 id="hero-title">Read-only tools.<br><span>Useful AI.</span></h1>
+        <p class="hero-description">I build MCP services that connect structured data and deterministic calculations to AI clients. Explore two systems I’ve built and deployed.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#demo">Open the workbench <span aria-hidden="true">↓</span></a>
+          <span class="availability">Available May–August 2027<br><strong>4-month co-op</strong></span>
+        </div>
+      </div>
+      <aside class="hero-schema" aria-label="How the projects work">
+        <div class="schema-topline"><span class="mono">THE ENGINEERING APPROACH</span><span class="schema-indicator" aria-hidden="true"></span></div>
+        <div class="schema-item"><span class="schema-symbol" aria-hidden="true">{ }</span><div><strong>Typed tools</strong><span>Validate requests at the boundary.</span></div></div>
+        <div class="schema-connector" aria-hidden="true"></div>
+        <div class="schema-item"><span class="schema-symbol" aria-hidden="true">↳</span><div><strong>Bounded data access</strong><span>Read only what the task needs.</span></div></div>
+        <div class="schema-connector" aria-hidden="true"></div>
+        <div class="schema-item"><span class="schema-symbol" aria-hidden="true">=</span><div><strong>Deterministic results</strong><span>Calculate in code. Explain with AI.</span></div></div>
+        <p class="schema-footnote">Production systems use MCP over stdio.<br>The walkthrough below uses synthetic data.</p>
+      </aside>
+    </section>
+
+    <section class="demo-section container" id="demo" aria-labelledby="demo-title">
+      <div class="section-heading">
+        <div><p class="eyebrow"><span class="section-number">01</span> INTERACTIVE WALKTHROUGH</p><h2 id="demo-title">Follow the data, step by step.</h2></div>
+        <p class="section-intro">Choose a scenario. Inspect its inputs, tool evidence, and explanation.</p>
+      </div>
+      <div class="workbench">
+        <div class="workbench-toolbar">
+          <div class="workspace-tabs" role="tablist" aria-label="Project demonstrations">
+            <button id="tab-operations" class="workspace-tab" type="button" role="tab" data-tab="operations" aria-selected="true" aria-controls="panel-operations" tabindex="0"><span class="tab-index">01</span> Data &amp; operations</button>
+            <button id="tab-fusion" class="workspace-tab" type="button" role="tab" data-tab="fusion" aria-selected="false" aria-controls="panel-fusion" tabindex="-1"><span class="tab-index">02</span> Upgrade planning</button>
+          </div>
+          <button class="reset-button" id="reset-demo" type="button" aria-label="Reset the demonstration"><span aria-hidden="true">↺</span> Reset</button>
+        </div>
+        <div class="runtime-strip">
+          <span class="runtime-label"><span class="small-dot" aria-hidden="true"></span><span id="runtime-mode">Browser walkthrough</span></span>
+          <span class="dataset-label">Synthetic data · read-only</span>
+        </div>
+        <p class="runtime-note" id="runtime-note">Tool transport is simulated in the browser. Calculations are deterministic; explanations are prewritten examples. No live MCP or model requests are made in this walkthrough.</p>
+
+        <section id="panel-operations" class="workspace-panel" role="tabpanel" aria-labelledby="tab-operations" tabindex="0">
+          <div class="workspace-grid">
+            <div id="ops-controls" class="form-panel"><p class="empty-state">Loading the operations scenario…</p></div>
+            <div id="ops-results" class="result-panel"><p class="empty-state">Choose a scenario to inspect the workflow.</p></div>
+          </div>
+        </section>
+        <section id="panel-fusion" class="workspace-panel" role="tabpanel" aria-labelledby="tab-fusion" tabindex="0" hidden>
+          <div class="workspace-grid">
+            <div id="fusion-controls" class="form-panel"><p class="empty-state">Loading the upgrade scenario…</p></div>
+            <div id="fusion-results" class="result-panel"><p class="empty-state">Choose a scenario to inspect the workflow.</p></div>
+          </div>
+        </section>
+        <div id="status-live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+        <noscript><p class="noscript-message">Enable JavaScript to use the interactive examples. The architecture and engineering notes below remain available.</p></noscript>
+      </div>
+      <p class="demo-caption"><span aria-hidden="true">↳</span> A self-contained demonstration of the workflow. Production data, user accounts, and service controls are not connected.</p>
+    </section>
+
+    <section class="architecture-section container" id="architecture" aria-labelledby="architecture-title">
+      <div class="section-heading">
+        <div><p class="eyebrow"><span class="section-number">02</span> PRODUCTION ARCHITECTURE</p><h2 id="architecture-title">A clear boundary around every tool.</h2></div>
+        <p class="section-intro">The deployed systems keep data access and calculations in code. AI clients interpret the returned evidence.</p>
+      </div>
+      <ol class="architecture-flow" aria-label="Production request flow">
+        <li><span class="flow-number">01</span><strong>Web client</strong><span>User goal or report request</span></li>
+        <li><span class="flow-number">02</span><strong>Private gateway</strong><span>Authentication · queue · limits</span></li>
+        <li class="flow-focus"><span class="flow-number">03</span><strong>MCP over stdio</strong><span>Typed, read-only tools</span></li>
+        <li><span class="flow-number">04</span><strong>Data / planner</strong><span>Bounded reads · calculation</span></li>
+        <li><span class="flow-number">05</span><strong>AI explanation</strong><span>Summarize tool evidence</span></li>
+      </ol>
+      <div class="architecture-details">
+        <div><h3>Data &amp; operations</h3><p>Service health, error summaries, collection statistics, and monthly project metrics. A private data bridge restricts queries and returns structured evidence for reports.</p><p class="technology-line">Python · MCP · MySQL · SQLite · Linux</p></div>
+        <div><h3>In-game upgrade planning</h3><p>An assistant compares equipment upgrade routes, market costs, and budget scenarios. A deterministic planner performs the calculations; the model explains the options.</p><p class="technology-line">Python · MCP · OpenAI Responses API · Pydantic</p></div>
+      </div>
+      <p class="boundary-note"><strong>Read-only by design.</strong> The AI tools do not purchase equipment, place bids, run arbitrary commands, or control production services.</p>
+    </section>
+
+    <section class="evidence-section container" id="engineering" aria-labelledby="engineering-title">
+      <div class="section-heading">
+        <div><p class="eyebrow"><span class="section-number">03</span> ENGINEERING EVIDENCE</p><h2 id="engineering-title">Measured beyond the interface.</h2></div>
+        <p class="section-intro">Recorded project benchmarks, separate from the synthetic walkthrough above.</p>
+      </div>
+      <div class="evidence-row">
+        <div class="evidence-metric"><span class="metric-big">94<span>%</span></span><span class="metric-caption">fewer planner evaluations</span></div>
+        <div class="evidence-explanation"><h3>Branch-and-bound upgrade planning</h3><p>One recorded production benchmark reduced state evaluations from <strong>1,101 to 66</strong>, preserving the returned routes and cost results.</p><p class="evidence-scope">Single historical-cost scenario, November 2026. The percentage describes search evaluations, not overall application latency.</p></div>
+        <div class="search-comparison" aria-label="Search evaluations: previous planner 1,101; branch-and-bound planner 66">
+          <div><span>Previous search</span><strong>1,101</strong></div><div class="comparison-track"><span class="comparison-before"></span></div>
+          <div><span>Branch-and-bound</span><strong>66</strong></div><div class="comparison-track"><span class="comparison-after"></span></div>
+        </div>
+      </div>
+      <div class="evidence-row">
+        <div class="evidence-metric"><span class="metric-big">1.44<span>M</span></span><span class="metric-caption">stored trade records</span></div>
+        <div class="evidence-explanation"><h3>Memory-conscious market analysis</h3><p>Streamed reads and disk-backed SQLite supported a ranking benchmark over 1.44 million stored records on a <strong>2-core / 1 GB VPS</strong>.</p><p class="evidence-scope">September 2026. The memory figure is peak RSS of the measured process; it is not total server memory usage.</p></div>
+        <div class="benchmark-readout"><div><strong>38<span> s</span></strong><span>ranking runtime</span></div><div><strong>85<span> MiB</span></strong><span>peak process RSS</span></div></div>
+      </div>
+      <div class="reliability-note"><span class="mono">BUILT FOR FAILURE CASES</span><p>Persistent job queues, request deduplication, bounded queries, and restart recovery. Paid requests with uncertain outcomes are not automatically replayed.</p></div>
+    </section>
+
+    <section class="contact-section container" id="contact" aria-labelledby="contact-title">
+      <div><p class="eyebrow">LET’S BUILD SOMETHING USEFUL</p><h2 id="contact-title">MCP, AI applications,<br>and backend development.</h2><p>University of Waterloo · First-year Computer Science Co-op<br>Available May–August 2027 for a four-month work term.</p></div>
+      <div class="contact-links"><a class="button button-primary" href="https://www.linkedin.com/in/michael-xie-565942434" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span aria-hidden="true">↗</span></a><a href="https://github.com/Rineon" target="_blank" rel="noopener noreferrer">GitHub profile <span aria-hidden="true">↗</span></a></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-inner"><span>Michael Xie · Engineering portfolio</span><span>Illustrative demo data. No production connection.</span><a href="#top">Back to top ↑</a></div></footer>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
